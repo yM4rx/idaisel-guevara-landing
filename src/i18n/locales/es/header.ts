@@ -1,8 +1,8 @@
 export const header = {
-  title: "Idaisel Guevara",
+  title: "IGA Importaciones LLC",
   nav: {
-    services: "SERVICIOS",
-    about: "SOBRE MI",
+    services: "OBJETIVOS",
+    about: "SOBRE NOSOTROS",
     contact: "CONTACTO",
   },
 } as const;

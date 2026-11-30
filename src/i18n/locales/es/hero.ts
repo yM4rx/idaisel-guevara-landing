@@ -2,7 +2,7 @@ export const hero = {
   bar: "Adquisiciones estratégicas · Dossier Corporativo",
   barAside: "Ref. B2B / Suministros",
   name: "IGA Importaciones LLC",
-  info: "Compro productos a proveedores. Si buscas un socio de confianza, hablemos",
+  info: "En IGA construimos relaciones comerciales basadas en confianza, abastecimiento responsable y oportunidades sostenibles, conectando proveedores confiables con mercados en crecimiento",
   buttons: {
     contact: "Contactar",
     services: "Ver Servicios",

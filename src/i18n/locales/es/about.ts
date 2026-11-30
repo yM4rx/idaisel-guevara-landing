@@ -1,5 +1,5 @@
 export const about = {
-  header: "02 / Perfil",
+  header: "01 / Perfil",
   title: "Sobre nosotros",
   info: {
     badge: "Enfoque principal",

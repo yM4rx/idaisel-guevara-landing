@@ -1,30 +1,30 @@
 export const about = {
-  header: "02 / Perfil",
-  title: "Sobre nosotros",
+  header: "01 / Profile",
+  title: "About us",
   info: {
-    badge: "Enfoque principal",
-    text: "Gestión de Capital de Adquisición y Cadena de Suministro Directa",
+    badge: "Main idea",
+    text: "Acquisition Capital Management and Direct Supply Chain",
   },
   paragraph:
-    "Compras estratégicas y abastecimiento con enfoque en confiabilidad, rapidez y transparencia. Trabajamos directamente con proveedores y marcas para asegurar procesos claros, pagos puntuales y crecimiento sostenido.",
+    "Strategic purchasing and procurement focused on reliability, speed, and transparency. We work directly with suppliers and brands to ensure clear processes, punctual payments, and sustainable growth.",
   cards: [
     {
-      header: "Valor",
-      title: "Compromiso",
-      info: "Pagos en tiempo y forma garantizados",
-      footer: "Puntualidad 100%",
+      header: "Value",
+      title: "Commitment",
+      info: "Guaranteed on-time and proper payments",
+      footer: "100% Punctuality",
     },
     {
-      header: "Ritmo",
-      title: "Agilidad",
-      info: "Decisiones directas sin burocracia",
-      footer: "Respuesta < 24h",
+      header: "Pace",
+      title: "Agility",
+      info: "Direct decisions without bureaucracy",
+      footer: "Response < 24h ",
     },
     {
-      header: "Ética",
-      title: "Confianza",
-      info: "Trato directo y profesional",
-      footer: "Sin intermediarios",
+      header: "Ethics",
+      title: "Trust",
+      info: "Direct and professional treatment",
+      footer: "No intermediaries",
     },
   ],
 } as const;

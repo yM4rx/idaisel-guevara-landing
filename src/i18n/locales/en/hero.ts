@@ -2,7 +2,7 @@ export const hero = {
   bar: "STRATEGIC SOURCING · Corporative DOSSIER",
   barAside: "Ref. B2B / Suppliers",
   name: "IGA Importaciones LLC",
-  info: "I purchase products from suppliers. If you are looking for a trusted partner, let’s talk.",
+  info: "On IGA, we build business relationships based on trust, responsible sourcing, and sustainable opportunities, connecting reliable suppliers with growing markets.",
   buttons: {
     contact: "Get In Touch",
     services: "Show Services",
