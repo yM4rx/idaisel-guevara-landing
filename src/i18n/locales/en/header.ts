@@ -1,9 +1,8 @@
 export const header = {
   title: "Idaisel Guevara",
-
   nav: {
-    services: "SERVICES",
-    about: "ABOUT ME",
+    services: "OBJETIVES",
+    about: "ABOUT US",
     contact: "CONTACT",
   },
 } as const;
