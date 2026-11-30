@@ -1,4 +1,5 @@
 export const contact = {
+  header: "03 / Communication",
   title: "Contact",
   info: "Are you a supplier looking to collaborate? Reach out directly or start a conversation.",
   card: {
