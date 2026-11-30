@@ -19,6 +19,8 @@
     "@iconify-json/lucide": "^1.2.159",
     "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/vite": "^4.3.5",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "tailwindcss": "^4.3.5"
   }
 }
