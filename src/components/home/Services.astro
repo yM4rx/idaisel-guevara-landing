@@ -1,12 +1,12 @@
 ---
-import { Icon } from "astro-icon/components";
-import { getCollection } from "astro:content";
-import ServiceCard from "./ui/ServiceCard.astro";
+import { Icon } from 'astro-icon/components'
+import { getCollection } from 'astro:content'
+import ServiceCard from './ui/ServiceCard.astro'
 
-const services = await getCollection("services");
+const services = await getCollection('services')
 ---
 
-<section id="objetivos" class="w-full bg-[#0c0c0c] py-24 px-6 font-sans">
+<section id="services" class="w-full bg-[#0c0c0c] py-24 px-6 font-sans">
   <div class="max-w-[1200px] mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
       <div class="lg:col-span-4">
@@ -27,14 +27,14 @@ const services = await getCollection("services");
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
       {services.map((service, index) => {
-        const { title, icon } = service.data;
-        const currentIndex = `0${index}`;
-        const currentIcon = `lucide:${icon}`;
+        const { title, icon } = service.data
+        const currentIndex = `0${index}`
+        const currentIcon = `lucide:${icon}`
         return (
           <ServiceCard title={title} icon={currentIcon} index={currentIndex}>
             {service.body}
           </ServiceCard>
-        );
+        )
       })}
     </div>
   </div>

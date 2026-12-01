@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components'
 import { useTranslations } from '@i18n/utils'
 import AboutCard from './ui/AboutCard.astro'
 const lang = (Astro.currentLocale as 'es') || 'en'
@@ -9,7 +8,7 @@ const { cards, header, info, paragraph, title } = t.about
 ---
 
 <section
-  id="sobre-mi"
+  id="about"
   class="w-full bg-[#0a0a0a] py-24 px-6 font-sans text-gray-400"
 >
   <div class="max-w-[1100px] mx-auto">
