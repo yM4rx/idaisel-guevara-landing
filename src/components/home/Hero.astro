@@ -10,17 +10,17 @@ const t = useTranslations(lang)
 
 <div class="relative w-full overflow-hidden">
   <div
-    class="pointer-events-none absolute -top-40 right-1/4 h-[500px] w-[500px] rounded-full bg-primary/5 blur-[120px]"
+    class="pointer-events-none absolute -top-40 right-1/4 h-125 w-125 rounded-full bg-primary/5 blur-[120px]"
     aria-hidden="true"
   ></div>
   <div
-    class="pointer-events-none absolute top-1/2 -left-48 h-[420px] w-[420px] rounded-full bg-surface-container-high/40 blur-[100px]"
+    class="pointer-events-none absolute top-1/2 -left-48 h-105 w-105 rounded-full bg-surface-container-high/40 blur-[100px]"
     aria-hidden="true"
   ></div>
 
   <section
     aria-labelledby="hero-title"
-    class="relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pt-16 pb-24 md:px-10 md:pt-24 md:pb-36 lg:px-16 lg:pt-32 lg:pb-44"
+    class="relative mx-auto flex w-full max-w-360 flex-col justify-between px-5 pt-16 pb-24 md:px-10 md:pt-24 md:pb-36 lg:px-16 lg:pt-32 lg:pb-44"
   >
     <div class="flex flex-wrap items-center justify-between gap-y-4 pb-12">
       <div class="flex items-center gap-3">
@@ -43,7 +43,7 @@ const t = useTranslations(lang)
       <div class="flex flex-col lg:col-span-8">
         <h1
           id="hero-title"
-          class="font-display text-[3.25rem] font-normal leading-[1.02] tracking-[-0.03em] text-on-surface md:text-[5.5rem] lg:text-[7.25rem]"
+          class="font-display text-[3.25rem] font-normal leading-[1.02] tracking-[-0.03em] text-on-surface md:ext-[5.5rem] lg:text-[7.25rem]"
         >
           {t.hero.name.split(' ')[0]}
           <br />
@@ -55,23 +55,9 @@ const t = useTranslations(lang)
             {t.hero.name.split(' ').slice(-1).join(' ')}
           </span>
         </h1>
-        <p class="mt-8 max-w-2xl text-[1.125rem] font-light leading-[1.875rem] text-on-surface-variant md:mt-12">
+        <p class="mt-8 max-w-2xl text-[1.125rem] font-light leading-7.5 text-on-surface-variant md:mt-12">
           {t.hero.info}
         </p>
-        <div class="mt-10 flex flex-wrap items-center gap-6 md:mt-12">
-          <a
-            href="#contacto"
-            class="inline-flex items-center justify-center rounded bg-primary-container px-8 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-on-primary-container shadow-sm transition-all duration-300 hover:bg-primary focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
-          >
-            {t.hero.buttons.contact}
-          </a>
-          <a
-            href="#servicios"
-            class="inline-flex items-center gap-2 px-6 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-on-surface-variant transition-colors hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none"
-          >
-            {t.hero.buttons.services}
-            <Icon name="lucide:arrow-down" class="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </div>
 
@@ -88,6 +74,5 @@ const t = useTranslations(lang)
           </p>
         </Card>
       </div>
-    </div>
   </section>
 </div>
