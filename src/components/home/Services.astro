@@ -2,8 +2,12 @@
 import { Icon } from 'astro-icon/components'
 import { getCollection } from 'astro:content'
 import ServiceCard from './ui/ServiceCard.astro'
+import { useTranslations } from '@/i18n/utils'
 
-const services = await getCollection('services')
+const lang = Astro.currentLocale as 'es' | 'en'
+const services = (await getCollection('services')).filter(services => services.id.startsWith(lang))
+const t = useTranslations(lang)
+const {title, bar, info} =t.services
 ---
 
 <section id="services" class="w-full bg-[#0c0c0c] py-24 px-6 font-sans">
@@ -11,16 +15,15 @@ const services = await getCollection('services')
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
       <div class="lg:col-span-4">
         <p class="text-[11px] tracking-[0.15em] text-[#d4c4a8] uppercase mb-4">
-          01 / Operativa
+          {bar}
         </p>
         <h2 class="text-5xl md:text-[56px] font-serif text-[#e5e5e5] leading-none">
-          Objetivos
+          {title}
         </h2>
       </div>
       <div class="lg:col-span-8 flex items-start pt-2 lg:pt-0">
         <p class="text-[16px] text-[#d4d4d4] leading-relaxed max-w-[650px]">
-          Criterios claros de colaboración y adquisición. Modelo de compra
-          estructurado para fabricantes y distribuidores de alto rendimiento.
+          {info}
         </p>
       </div>
     </div>
