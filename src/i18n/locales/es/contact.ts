@@ -1,7 +1,7 @@
 export const contact = {
   header: "03 / Comunicación",
   title: "Contacto",
-  info: "¿Eres proveedor y quieres colaborar? Escríbeme directamente o agenda una conversación.",
+  info: "¿Eres proveedor y quieres colaborar? Escribenos directamente o agenda una conversación.",
   card: {
     email: {
       button: "ENVIAR EMAIL",
@@ -12,11 +12,11 @@ export const contact = {
   },
   form: {
     placeholders: {
-      name: "Ej. Distribuidora Central",
+      name: "Ej: Distribuidora Central",
       email: "proveedor@empresa.com",
-      product: "Ej. Textiles, acabados, equipamiento, insumos...",
+      product: "Ej: Herramientas, Alimetos, Cuidados personal, Juguetes..",
       message:
-        "Detalla volúmenes mínimos, plazos promedio y catálogo disponible...",
+        "Describa su proyecti actual: Espesificaciones de producto, Cronograma de entregas y Datos relevantes. ",
     },
     titles: {
       name: "Nombre / Empresa",
@@ -28,5 +28,5 @@ export const contact = {
     footer: "Privacidad Estricta B2B",
   },
   footer:
-    "Revisión directa de portafolios y catálogos en un plazo máximo de 24 horas hábiles.",
+    "Abiertos a nuevas alianzas con distribuidores y marcas comprometidos con la calidad.",
 } as const;

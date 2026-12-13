@@ -12,11 +12,11 @@ export const contact = {
   },
   form: {
     placeholders: {
-      name: "E.g. Central Supplies Co.",
+      name: "E.g: Central Supplies Co.",
       email: "supplier@company.com",
-      product: "E.g. Textiles, architectural fittings, raw materials...",
+      product: "E.g: Tools, Foods, Personal care, Toys...",
       message:
-        "Specify order minimums, lead times, and available catalog lines...",
+        "Descirbe your current project: Products specifications, Delivery schedule and Relevant data. ",
     },
     titles: {
       name: "NAME / COMPANY",
@@ -28,5 +28,5 @@ export const contact = {
     footer: "STRICT B2B CONFIDENTIALITY",
   },
   footer:
-    "Direct portfolio and supplier catalog review within 24 business hours.",
+    "Open to new partnerships with distributors and brands committed to quality.",
 } as const;
