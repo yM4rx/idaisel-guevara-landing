@@ -76,7 +76,7 @@ const { button, footer: formFooter, placeholders, titles } = form
         </div>
       </div>
 
-      <p class="text-sm text-gray-500 mt-16 lg:mt-0">{footer}</p>
+      <p class="text-l text-gray-300 mt-16 lg:mt-0">{footer}</p>
     </div>
 
     <div class="bg-[#1a1a1a] p-8 md:p-10 rounded-lg border border-white/5 shadow-2xl">
@@ -192,9 +192,9 @@ const { button, footer: formFooter, placeholders, titles } = form
       `*Nombre / Empresa:* ${name}\n` +
       `*Correo:* ${email}\n` +
       `*Producto / Rubro:* ${work}\n\n` +
-      `*Mensaje:*%0A${message}`
+      `*Mensaje:*\n${message}`
 
-    const url = `https://wa.me/${phoneNumber}?text=${new URLSearchParams({ text: text })}`
+    const url = `https://wa.me/${phoneNumber}?${new URLSearchParams({ text: text })}`
     window.open(url, '_blank')
   })
 </script>
