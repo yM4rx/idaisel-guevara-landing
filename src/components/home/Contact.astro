@@ -192,9 +192,9 @@ const { button, footer: formFooter, placeholders, titles } = form
       `*Nombre / Empresa:* ${name}\n` +
       `*Correo:* ${email}\n` +
       `*Producto / Rubro:* ${work}\n\n` +
-      `*Mensaje:*%0A${message}`
+      `*Mensaje:*\n${message}`
 
-    const url = `https://wa.me/${phoneNumber}?text=${new URLSearchParams({ text: text })}`
+    const url = `https://wa.me/${phoneNumber}?${new URLSearchParams({ text: text })}`
     window.open(url, '_blank')
   })
 </script>
