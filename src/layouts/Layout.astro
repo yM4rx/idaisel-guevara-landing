@@ -1,6 +1,7 @@
 ---
 import '@/global.css'
 import { ClientRouter } from 'astro:transitions'
+import AiAssistant from '@components/shared/AiAssistant.astro'
 ---
 
 <!doctype html>
@@ -18,5 +19,6 @@ import { ClientRouter } from 'astro:transitions'
   </head>
   <body class="min-h-dvh bg-surface">
     <slot />
+    <AiAssistant />
   </body>
 </html>

@@ -1,0 +1,385 @@
+---
+import { Icon } from 'astro-icon/components'
+import { useTranslations } from '@i18n/utils'
+
+const lang = (Astro.currentLocale as 'es' | 'en') || 'es'
+const assistant = useTranslations(Astro.currentLocale as 'es' | 'en').assistant
+---
+
+<button
+  type="button"
+  id="ai-assistant-trigger"
+  data-ai-assistant-open
+  aria-label={assistant.buttonLabel}
+  aria-controls="ai-assistant-dialog"
+  class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg shadow-black/40 transition-all duration-200 hover:scale-105 hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+>
+  <Icon name="lucide:message-circle" class="h-6 w-6" aria-hidden="true" />
+</button>
+
+<dialog
+  id="ai-assistant-dialog"
+  closedby="any"
+  aria-labelledby="ai-assistant-title"
+  data-language={lang}
+  data-you-label={assistant.youLabel}
+  data-assistant-label={assistant.assistantLabel}
+  data-loading-label={assistant.loadingLabel}
+  data-error-text={assistant.errorText}
+  data-quota-exceeded={assistant.quotaExceeded}
+  class="bg-surface-container text-on-surface font-sans"
+>
+  <div class="flex shrink-0 items-center justify-between gap-3 border-b border-outline-variant/40 bg-surface-container-low px-4 py-3.5">
+    <div class="min-w-0">
+      <h2 id="ai-assistant-title" class="text-base font-semibold tracking-wide text-on-surface">
+        {assistant.title}
+      </h2>
+      <p class="mt-0.5 flex items-center gap-1.5 text-xs text-on-surface-variant">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+        <span class="truncate">{assistant.subtitle}</span>
+      </p>
+    </div>
+    <form method="dialog" class="shrink-0">
+      <button
+        type="submit"
+        aria-label={assistant.closeLabel}
+        class="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
+      </button>
+    </form>
+  </div>
+
+  <div
+    id="ai-assistant-messages"
+    data-ai-assistant-messages
+    role="log"
+    aria-live="polite"
+    aria-relevant="additions"
+    class="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4"
+  >
+    <div class="flex flex-col items-start gap-1" data-message-role="assistant">
+      <span class="px-1 text-[11px] font-medium text-on-surface-variant">{assistant.assistantLabel}</span>
+      <div class="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-bl-sm border border-outline-variant/30 bg-surface-container-high px-3.5 py-2.5 text-sm leading-relaxed text-on-surface">{assistant.welcome}</div>
+    </div>
+  </div>
+
+  <form data-ai-assistant-form class="shrink-0 border-t border-outline-variant/40 bg-surface-container-low p-3.5">
+    <label for="ai-assistant-input" class="sr-only">{assistant.placeholder}</label>
+    <div class="flex items-end gap-2">
+      <textarea
+        id="ai-assistant-input"
+        name="message"
+        rows="1"
+        maxlength={2000}
+        autofocus
+        required
+        placeholder={assistant.placeholder}
+        class="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-outline-variant/50 bg-surface-container px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none disabled:opacity-60"
+      ></textarea>
+      <button
+        type="submit"
+        data-ai-assistant-send
+        aria-label={assistant.sendLabel}
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <Icon name="lucide:send" class="h-5 w-5" aria-hidden="true" />
+        <span class="sr-only">{assistant.sendLabel}</span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: 0;
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    height: calc(100dvh - 5.5rem);
+    max-height: calc(100dvh - 1rem);
+    margin: auto 0.5rem 0.5rem auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 1rem;
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.55);
+  }
+
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (min-width: 640px) {
+    dialog {
+      width: 400px;
+      max-width: calc(100vw - 3rem);
+      height: min(600px, calc(100dvh - 6rem));
+      max-height: calc(100dvh - 3rem);
+      margin: auto 1.5rem 1.5rem auto;
+      border-radius: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  type ChatRole = 'user' | 'assistant'
+
+  interface ChatTurn {
+    role: ChatRole
+    content: string
+  }
+
+  interface AssistantLabels {
+    language: 'es' | 'en'
+    youLabel: string
+    assistantLabel: string
+    loadingLabel: string
+    errorText: string
+    quotaExceeded: string
+  }
+
+  interface ChatState {
+    history: ChatTurn[]
+    loading: boolean
+  }
+
+  const backendBaseUrl = (import.meta.env.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '')
+  const MAX_INPUT_LENGTH = 2000
+  const MAX_HISTORY_ITEMS = 10
+  const REQUEST_TIMEOUT_MS = 45000
+
+  const states = new WeakMap<HTMLDialogElement, ChatState>()
+
+  function getState(dialog: HTMLDialogElement): ChatState {
+    let state = states.get(dialog)
+    if (!state) {
+      state = { history: [], loading: false }
+      states.set(dialog, state)
+    }
+    return state
+  }
+
+  function getLabels(dialog: HTMLDialogElement): AssistantLabels {
+    return {
+      language: dialog.dataset.language === 'en' ? 'en' : 'es',
+      youLabel: dialog.dataset.youLabel || '',
+      assistantLabel: dialog.dataset.assistantLabel || '',
+      loadingLabel: dialog.dataset.loadingLabel || '',
+      errorText: dialog.dataset.errorText || '',
+      quotaExceeded: dialog.dataset.quotaExceeded || '',
+    }
+  }
+
+  function scrollToBottom(messagesEl: HTMLElement) {
+    messagesEl.scrollTop = messagesEl.scrollHeight
+  }
+
+  function appendMessage(
+    messagesEl: HTMLElement,
+    role: ChatRole,
+    content: string,
+    labels: AssistantLabels,
+    isError = false,
+  ) {
+    const row = document.createElement('div')
+    row.className = role === 'user' ? 'flex flex-col items-end gap-1' : 'flex flex-col items-start gap-1'
+    row.dataset.messageRole = role
+
+    const label = document.createElement('span')
+    label.className = 'px-1 text-[11px] font-medium text-on-surface-variant'
+    label.textContent = role === 'user' ? labels.youLabel : labels.assistantLabel
+
+    const bubble = document.createElement('div')
+    const baseBubble =
+      'max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed'
+    if (role === 'user') {
+      bubble.className = `${baseBubble} rounded-br-sm bg-primary text-on-primary`
+    } else if (isError) {
+      bubble.className = `${baseBubble} rounded-bl-sm border border-error/40 bg-surface-container-high text-error`
+    } else {
+      bubble.className = `${baseBubble} rounded-bl-sm border border-outline-variant/30 bg-surface-container-high text-on-surface`
+    }
+    bubble.textContent = content
+
+    row.append(label, bubble)
+    messagesEl.appendChild(row)
+    scrollToBottom(messagesEl)
+  }
+
+  function createTypingIndicator(labels: AssistantLabels): HTMLElement {
+    const row = document.createElement('div')
+    row.className = 'flex flex-col items-start gap-1'
+    row.dataset.typingIndicator = 'true'
+
+    const bubble = document.createElement('div')
+    bubble.className =
+      'flex items-center rounded-2xl rounded-bl-sm border border-outline-variant/30 bg-surface-container-high px-4 py-3'
+
+    const srText = document.createElement('span')
+    srText.className = 'sr-only'
+    srText.textContent = labels.loadingLabel
+    bubble.appendChild(srText)
+
+    const dots = document.createElement('div')
+    dots.className = 'flex items-center gap-1'
+    dots.setAttribute('aria-hidden', 'true')
+    for (let i = 0; i < 3; i += 1) {
+      const dot = document.createElement('span')
+      dot.className = 'h-1.5 w-1.5 animate-bounce rounded-full bg-on-surface-variant'
+      dot.style.animationDelay = `${i * 150}ms`
+      dots.appendChild(dot)
+    }
+    bubble.appendChild(dots)
+    row.appendChild(bubble)
+    return row
+  }
+
+  async function handleSend(form: HTMLFormElement) {
+    const dialog = form.closest('dialog')
+    if (!(dialog instanceof HTMLDialogElement)) return
+
+    const input = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]')
+    const sendButton = form.querySelector<HTMLButtonElement>('button[type="submit"]')
+    const messagesEl = dialog.querySelector<HTMLElement>('[data-ai-assistant-messages]')
+    if (!input || !sendButton || !messagesEl) return
+
+    const state = getState(dialog)
+    if (state.loading) return
+
+    const message = input.value.trim().slice(0, MAX_INPUT_LENGTH)
+    if (!message) {
+      input.value = ''
+      return
+    }
+
+    const labels = getLabels(dialog)
+    const history = state.history.slice(-MAX_HISTORY_ITEMS)
+
+    state.loading = true
+    sendButton.disabled = true
+    input.disabled = true
+    form.setAttribute('aria-busy', 'true')
+
+    appendMessage(messagesEl, 'user', message, labels)
+    input.value = ''
+
+    const typing = createTypingIndicator(labels)
+    messagesEl.appendChild(typing)
+    scrollToBottom(messagesEl)
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+
+    try {
+      const response = await fetch(`${backendBaseUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, language: labels.language, history }),
+        signal: controller.signal,
+      })
+
+      if (response.status === 200) {
+        const data = (await response.json()) as { reply?: unknown }
+        if (typeof data?.reply !== 'string' || data.reply.trim().length === 0) {
+          throw new Error('Invalid chat response')
+        }
+        state.history.push(
+          { role: 'user', content: message },
+          { role: 'assistant', content: data.reply },
+        )
+        appendMessage(messagesEl, 'assistant', data.reply, labels)
+      } else if (response.status === 429) {
+        appendMessage(messagesEl, 'assistant', labels.quotaExceeded, labels, true)
+      } else {
+        appendMessage(messagesEl, 'assistant', labels.errorText, labels, true)
+        input.value = message
+      }
+    } catch {
+      appendMessage(messagesEl, 'assistant', labels.errorText, labels, true)
+      input.value = message
+    } finally {
+      window.clearTimeout(timeoutId)
+      typing.remove()
+      state.loading = false
+      sendButton.disabled = false
+      input.disabled = false
+      form.removeAttribute('aria-busy')
+      if (dialog.open) {
+        input.focus()
+      }
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+
+    const trigger = target.closest('[data-ai-assistant-open]')
+    if (!trigger) return
+
+    const controls = trigger.getAttribute('aria-controls')
+    const targetEl = controls ? document.getElementById(controls) : document.getElementById('ai-assistant-dialog')
+    if (targetEl instanceof HTMLDialogElement && !targetEl.open) {
+      targetEl.showModal()
+      targetEl.querySelector<HTMLTextAreaElement>('textarea[name="message"]')?.focus()
+    }
+  })
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target
+    if (!(form instanceof HTMLFormElement)) return
+    if (!form.hasAttribute('data-ai-assistant-form')) return
+
+    event.preventDefault()
+    void handleSend(form)
+  })
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target
+    if (!(target instanceof HTMLTextAreaElement)) return
+    if (!target.closest('[data-ai-assistant-form]')) return
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return
+
+    event.preventDefault()
+    if (target.form && !target.disabled) {
+      target.form.requestSubmit()
+    }
+  })
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let pressedOutsideDialog: HTMLDialogElement | null = null
+
+    const isOutside = (e: PointerEvent, dialog: HTMLDialogElement) => {
+      const r = dialog.getBoundingClientRect()
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target instanceof Element ? e.target.closest('dialog[closedby="any"]') : null
+      pressedOutsideDialog =
+        target instanceof HTMLDialogElement && isOutside(e, target) ? target : null
+    })
+
+    document.addEventListener('pointerup', (e) => {
+      if (pressedOutsideDialog?.open && isOutside(e, pressedOutsideDialog)) {
+        pressedOutsideDialog.close()
+      }
+      pressedOutsideDialog = null
+    })
+  }
+</script>

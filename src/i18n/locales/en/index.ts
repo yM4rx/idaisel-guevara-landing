@@ -4,5 +4,6 @@ import { header } from './header'
 import { contact } from './contact'
 import { about } from './about'
 import { services } from './services'
+import { assistant } from './assistant'
 
-export const en = { hero, footer, header, contact, about, services } as const
+export const en = { hero, footer, header, contact, about, services, assistant } as const
