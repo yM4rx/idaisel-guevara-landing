@@ -44,3 +44,8 @@ use odd."
 - Native RDD assessment (`gentle-ai review assess --untracked-scope select ...`): `risk: medium`, `review_due: false`, `review_due_reason: under_budget`, 24 paths / 3960 changed lines. No native review ceremony required; writer self-verification + parent spot check stand.
 - Risk: none (new isolated backend and widget; no existing auth, stored data, public contracts, or concurrency primitives changed).
 - Live Gemini replies require `GOOGLE_API_KEY` in `backend/.env`; no real API calls were made in tests.
+
+- 2026-12-30 user bug report: "i found a frontend bug, when you insert content the page reloads everytime and no chat is saved"
+- Root cause: `<ClientRouter />` registers a `submit` listener on `document` in `<head>`, before `AiAssistant.astro`'s script. Its handler hijacks every same-origin form with a method other than `dialog`, calling `preventDefault()` and navigating (`z(...)`), which resets the dialog and the `WeakMap` chat state. Our bubble-phase listener ran second, too late.
+- Fix: `method="dialog"` on the chat form (ClientRouter explicitly skips `method="dialog"`) plus a capture-phase `submit` listener (`addEventListener('submit', handler, true)`) so `preventDefault()` wins regardless of listener registration order; `handleSend` already prevents the native dialog close.
+- Verification (no JS test framework in repo; real headless Chrome CDP against scratch copies of `dist/` outside the worktree): pre-fix bytes → navigation resets dialog, 0 user bubbles; fixed bytes → 2 consecutive messages produce 2 user bubbles, dialog stays open, no navigation. `bun run build`: 2 pages built.

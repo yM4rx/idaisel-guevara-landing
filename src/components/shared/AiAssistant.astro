@@ -64,7 +64,11 @@ const assistant = useTranslations(Astro.currentLocale as 'es' | 'en').assistant
     </div>
   </div>
 
-  <form data-ai-assistant-form class="shrink-0 border-t border-outline-variant/40 bg-surface-container-low p-3.5">
+  <form
+    data-ai-assistant-form
+    method="dialog"
+    class="shrink-0 border-t border-outline-variant/40 bg-surface-container-low p-3.5"
+  >
     <label for="ai-assistant-input" class="sr-only">{assistant.placeholder}</label>
     <div class="flex items-end gap-2">
       <textarea
@@ -340,14 +344,20 @@ const assistant = useTranslations(Astro.currentLocale as 'es' | 'en').assistant
     }
   })
 
-  document.addEventListener('submit', (event) => {
-    const form = event.target
-    if (!(form instanceof HTMLFormElement)) return
-    if (!form.hasAttribute('data-ai-assistant-form')) return
+  // Capture phase runs before ClientRouter's document-level submit listener;
+  // method="dialog" also makes ClientRouter skip this form entirely.
+  document.addEventListener(
+    'submit',
+    (event) => {
+      const form = event.target
+      if (!(form instanceof HTMLFormElement)) return
+      if (!form.hasAttribute('data-ai-assistant-form')) return
 
-    event.preventDefault()
-    void handleSend(form)
-  })
+      event.preventDefault()
+      void handleSend(form)
+    },
+    true,
+  )
 
   document.addEventListener('keydown', (event) => {
     const target = event.target
