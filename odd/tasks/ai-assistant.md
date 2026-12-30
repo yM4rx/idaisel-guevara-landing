@@ -16,11 +16,11 @@ S4. Dependencies and responsibilities: "Dependencies: fastapi (apis), pydantic (
 
 ## Tasks
 
-- T1 (S2-S4) Backend scaffold (uv pyproject, `uv.lock`, config, `.env.example`, README update) — delegated (backend writer) — done (TDD RED→GREEN, `uv run pytest -q`: 11 passed)
-- T2 (S4) RAG system: SQLAlchemy/SQLite models, ingestion of site service & company content, lexical retrieval, tests — delegated (backend writer) — done (idempotency + es/en relevance + persistence tests)
-- T3 (S4) Aden instrumentation + per-IP token accounting and budget enforcement, tests — delegated (backend writer) — done (per-IP attribution, budget CANCEL, IP independence, 429)
-- T4 (S4) Pydantic-ai Google agent, FastAPI `/api/chat` + `/health`, Pydantic schemas, CORS, tests — delegated (backend writer) — done (`FunctionModel` reply, validation, history, 429)
-- T5 (S1) Frontend floating button + native `<dialog>` chat modal + es/en i18n + Layout integration + build check — delegated (frontend writer) — done (`bun run build`: 2 pages built, Modern Web Guidance applied)
+- T1 (S2-S4) Backend scaffold (uv pyproject, `uv.lock`, config, `.env.example`, README update) — delegated (backend writer) — done — commit `d93f582`
+- T2 (S4) RAG system: SQLAlchemy/SQLite models, ingestion of site service & company content, lexical retrieval, tests — delegated (backend writer) — done — commit `d93f582`
+- T3 (S4) Aden instrumentation + per-IP token accounting and budget enforcement, tests — delegated (backend writer) — done — commit `d93f582`
+- T4 (S4) Pydantic-ai Google agent, FastAPI `/api/chat` + `/health`, Pydantic schemas, CORS, tests — delegated (backend writer) — done — commit `d93f582`
+- T5 (S1) Frontend floating button + native `<dialog>` chat modal + es/en i18n + Layout integration + build check — delegated (frontend writer) — done — commit `c31ace1`
 
 ## Log
 
