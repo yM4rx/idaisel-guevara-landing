@@ -6,8 +6,6 @@ from pydantic_ai.messages import (
     TextPart,
     UserPromptPart,
 )
-from pydantic_ai.models.google import GoogleModel
-from pydantic_ai.providers.google import GoogleProvider
 
 from .config import settings
 from .rag import search_chunks
@@ -26,15 +24,38 @@ BASE_SYSTEM_PROMPT = (
 )
 
 
-def _build_google_model() -> GoogleModel:
-    # GoogleProvider requires a non-empty API key at construction time; fall back to a
-    # placeholder only when GOOGLE_API_KEY is unset so imports and offline tests work.
-    api_key = settings.google_api_key or "unset-google-api-key"
-    return GoogleModel(settings.gemini_model, provider=GoogleProvider(api_key=api_key))
+def _build_model():
+    """Build the configured LLM model.
+
+    Provider is selected via MODEL_PROVIDER env var:
+    - "ollama" (default): local Ollama via OpenAI-compatible API (qwen2.5:0.5b by default)
+    - "gemini": Google Gemini via GOOGLE_API_KEY
+    """
+    if settings.model_provider == "gemini":
+        from pydantic_ai.models.google import GoogleModel
+        from pydantic_ai.providers.google import GoogleProvider
+
+        # GoogleProvider requires a non-empty API key at construction time; fall back to a
+        # placeholder only when GOOGLE_API_KEY is unset so imports and offline tests work.
+        api_key = settings.google_api_key or "unset-google-api-key"
+        return GoogleModel(settings.model_name, provider=GoogleProvider(api_key=api_key))
+
+    from pydantic_ai.models.ollama import OllamaModel
+    from pydantic_ai.providers.ollama import OllamaProvider
+
+    return OllamaModel(
+        settings.model_name,
+        provider=OllamaProvider(base_url=settings.ollama_base_url),
+    )
+
+
+# Backward-compatible alias kept for tests/imports that referenced the old name.
+def _build_google_model():
+    return _build_model()
 
 
 agent = Agent(
-    _build_google_model(),
+    _build_model(),
     instructions=BASE_SYSTEM_PROMPT,
     defer_model_check=True,
 )
