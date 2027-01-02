@@ -13,9 +13,10 @@ except ImportError:
     pass
 
 DEFAULT_CORS_ORIGINS = "http://localhost:4321,http://localhost:4322,https://ym4rx.github.io"
-DEFAULT_CONTENT_ROOT = str((REPO_ROOT / "src" / "content" / "services").resolve())
+DEFAULT_CONTENT_ROOT = str(
+    (REPO_ROOT / "src" / "content" / "services").resolve())
 DEFAULT_DATABASE_URL = "sqlite:///./assistant.db"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_MAX_TOKENS_PER_IP = 10_000
 
 
@@ -38,7 +39,8 @@ class Settings:
     @classmethod
     def from_env(cls) -> "Settings":
         try:
-            max_tokens = int(os.getenv("MAX_TOKENS_PER_IP", str(DEFAULT_MAX_TOKENS_PER_IP)))
+            max_tokens = int(os.getenv("MAX_TOKENS_PER_IP",
+                             str(DEFAULT_MAX_TOKENS_PER_IP)))
         except ValueError:
             max_tokens = DEFAULT_MAX_TOKENS_PER_IP
         return cls(
@@ -46,11 +48,13 @@ class Settings:
             gemini_model=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
             database_url=os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL),
             max_tokens_per_ip=max_tokens,
-            cors_origins=_parse_cors(os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS)),
+            cors_origins=_parse_cors(
+                os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS)),
             aden_api_key=os.getenv("ADEN_API_KEY") or None,
             aden_api_url=os.getenv("ADEN_API_URL") or None,
             content_root=os.getenv("CONTENT_ROOT") or DEFAULT_CONTENT_ROOT,
-            public_api_url=os.getenv("PUBLIC_API_URL", "http://localhost:8000"),
+            public_api_url=os.getenv(
+                "PUBLIC_API_URL", "http://localhost:8000"),
         )
 
 
